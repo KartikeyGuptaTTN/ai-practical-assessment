@@ -1,0 +1,46 @@
+services:
+  ticket_manager.state_machine:
+    class: Drupal\ticket_manager\Service\TicketStateMachine
+
+  ticket_manager.user_repository:
+    class: Drupal\ticket_manager\Repository\UserRepository
+    arguments: ['@database']
+
+  ticket_manager.ticket_repository:
+    class: Drupal\ticket_manager\Repository\TicketRepository
+    arguments: ['@database']
+
+  ticket_manager.comment_repository:
+    class: Drupal\ticket_manager\Repository\CommentRepository
+    arguments: ['@database']
+
+  ticket_manager.validator:
+    class: Drupal\ticket_manager\Service\TicketValidator
+    arguments: ['@ticket_manager.user_repository']
+
+  ticket_manager.ticket_service:
+    class: Drupal\ticket_manager\Service\TicketService
+    arguments:
+      - '@ticket_manager.ticket_repository'
+      - '@ticket_manager.state_machine'
+      - '@ticket_manager.validator'
+
+  ticket_manager.comment_service:
+    class: Drupal\ticket_manager\Service\CommentService
+    arguments:
+      - '@ticket_manager.comment_repository'
+      - '@ticket_manager.ticket_repository'
+      - '@ticket_manager.validator'
+
+  ticket_manager.serializer:
+    class: Drupal\ticket_manager\Service\TicketSerializer
+
+  ticket_manager.api_exception_subscriber:
+    class: Drupal\ticket_manager\EventSubscriber\ApiExceptionSubscriber
+    tags:
+      - { name: event_subscriber }
+
+  ticket_manager.cors_subscriber:
+    class: Drupal\ticket_manager\EventSubscriber\CorsSubscriber
+    tags:
+      - { name: event_subscriber }

@@ -1,0 +1,68 @@
+ticket_manager.api.users:
+  path: '/api/users'
+  defaults:
+    _controller: '\Drupal\ticket_manager\Controller\UserController::list'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+
+ticket_manager.api.tickets.list:
+  path: '/api/tickets'
+  defaults:
+    _controller: '\Drupal\ticket_manager\Controller\TicketController::list'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+
+ticket_manager.api.tickets.create:
+  path: '/api/tickets'
+  defaults:
+    _controller: '\Drupal\ticket_manager\Controller\TicketController::createTicket'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+
+ticket_manager.api.tickets.get:
+  path: '/api/tickets/{ticket}'
+  defaults:
+    _controller: '\Drupal\ticket_manager\Controller\TicketController::get'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+    ticket: '\d+'
+
+ticket_manager.api.tickets.update:
+  path: '/api/tickets/{ticket}'
+  defaults:
+    _controller: '\Drupal\ticket_manager\Controller\TicketController::update'
+  methods: [PATCH]
+  requirements:
+    _access: 'TRUE'
+    ticket: '\d+'
+
+ticket_manager.api.tickets.transitions:
+  path: '/api/tickets/{ticket}/transitions'
+  defaults:
+    _controller: '\Drupal\ticket_manager\Controller\TicketController::transitions'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+    ticket: '\d+'
+
+ticket_manager.api.tickets.status:
+  path: '/api/tickets/{ticket}/status'
+  defaults:
+    _controller: '\Drupal\ticket_manager\Controller\TicketController::updateStatus'
+  methods: [PATCH]
+  requirements:
+    _access: 'TRUE'
+    ticket: '\d+'
+
+ticket_manager.api.tickets.comments:
+  path: '/api/tickets/{ticket}/comments'
+  defaults:
+    _controller: '\Drupal\ticket_manager\Controller\CommentController::addComment'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+    ticket: '\d+'

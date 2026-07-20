@@ -1,0 +1,6 @@
+name: Ticket Manager
+type: module
+description: 'Support ticket management REST API with enforced status state machine.'
+package: Custom
+core_version_requirement: ^11
+php: 8.3

@@ -1,0 +1,164 @@
+<?php
+
+/**
+ * @file
+ * Install, update and schema hooks for ticket_manager.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function ticket_manager_schema(): array {
+  $schema['ticket_user'] = [
+    'description' => 'Seeded support users for ticket domain.',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'name' => [
+        'type' => 'varchar',
+        'length' => 100,
+        'not null' => TRUE,
+      ],
+      'email' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+      ],
+      'role' => [
+        'type' => 'varchar',
+        'length' => 20,
+        'not null' => TRUE,
+        'default' => 'agent',
+      ],
+      'created_at' => [
+        'type' => 'datetime',
+        'mysql_type' => 'datetime',
+        'not null' => FALSE,
+      ],
+    ],
+    'primary key' => ['id'],
+    'unique keys' => [
+      'uk_ticket_user_email' => ['email'],
+    ],
+  ];
+
+  $schema['ticket'] = [
+    'description' => 'Support tickets.',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'title' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+      ],
+      'description' => [
+        'type' => 'text',
+        'not null' => TRUE,
+      ],
+      'priority' => [
+        'type' => 'varchar',
+        'length' => 10,
+        'not null' => TRUE,
+        'default' => 'medium',
+      ],
+      'status' => [
+        'type' => 'varchar',
+        'length' => 20,
+        'not null' => TRUE,
+        'default' => 'open',
+      ],
+      'assigned_to' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => FALSE,
+      ],
+      'created_by' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'created_at' => [
+        'type' => 'datetime',
+        'mysql_type' => 'datetime',
+        'not null' => FALSE,
+      ],
+      'updated_at' => [
+        'type' => 'datetime',
+        'mysql_type' => 'datetime',
+        'not null' => FALSE,
+      ],
+    ],
+    'primary key' => ['id'],
+    'indexes' => [
+      'idx_ticket_status' => ['status'],
+      'idx_ticket_updated_at' => ['updated_at'],
+      'idx_ticket_assigned_to' => ['assigned_to'],
+      'idx_ticket_created_by' => ['created_by'],
+    ],
+    'foreign keys' => [
+      'fk_ticket_assigned_to' => [
+        'table' => 'ticket_user',
+        'columns' => ['assigned_to' => 'id'],
+      ],
+      'fk_ticket_created_by' => [
+        'table' => 'ticket_user',
+        'columns' => ['created_by' => 'id'],
+      ],
+    ],
+  ];
+
+  $schema['ticket_comment'] = [
+    'description' => 'Comments on support tickets.',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'ticket_id' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'message' => [
+        'type' => 'text',
+        'not null' => TRUE,
+      ],
+      'created_by' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'created_at' => [
+        'type' => 'datetime',
+        'mysql_type' => 'datetime',
+        'not null' => FALSE,
+      ],
+    ],
+    'primary key' => ['id'],
+    'indexes' => [
+      'idx_comment_ticket_id' => ['ticket_id'],
+    ],
+    'foreign keys' => [
+      'fk_comment_ticket' => [
+        'table' => 'ticket',
+        'columns' => ['ticket_id' => 'id'],
+      ],
+      'fk_comment_created_by' => [
+        'table' => 'ticket_user',
+        'columns' => ['created_by' => 'id'],
+      ],
+    ],
+  ];
+
+  return $schema;
+}
