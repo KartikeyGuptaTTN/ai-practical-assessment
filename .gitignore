@@ -1,0 +1,36 @@
+# Dependencies
+/vendor/
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+/web/libraries/
+
+# Drupal scaffold
+/web/sites/default/files/
+/web/sites/default/settings.php
+/web/sites/default/settings.local.php
+/web/sites/default/services*.yml
+
+# Environment
+.env
+.env.local
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Frontend build
+/src/frontend/node_modules/
+/src/frontend/dist/
+/src/frontend/.env
+
+# DDEV
+.ddev/.homeadditions
+
+# PHPUnit
+.phpunit.cache/
+.env
+git.sh
