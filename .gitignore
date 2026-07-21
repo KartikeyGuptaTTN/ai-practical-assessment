@@ -32,5 +32,3 @@
 
 # PHPUnit
 .phpunit.cache/
-.env
-git.sh
