@@ -32,6 +32,7 @@
 
 # PHPUnit
 .phpunit.cache/
-.git.sh
-.env
+
+# Local tooling (not for remote)
+git.sh
 
